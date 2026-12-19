@@ -18,15 +18,22 @@
     videos.forEach(function (v) { if (reduce.matches) v.pause(); });
   });
 
-  // Cabecera: se esconde al bajar y vuelve al subir
+  // Cabecera: no aparece en la portada (vídeo y frase solos). Al pasarla, sale;
+  // después se esconde al seguir bajando y vuelve al subir
   var top = document.querySelector('.top');
-  var lastY = window.scrollY;
-  window.addEventListener('scroll', function () {
+  var hero = document.querySelector('.hero');
+  var lastY = window.scrollY, shownAt = null;
+  function onScroll() {
     var y = window.scrollY;
-    if (y > lastY && y > 120) top.classList.add('is-hidden');
-    else if (y < lastY - 4 || y < 120) top.classList.remove('is-hidden');
+    var heroEnd = hero.offsetTop + hero.offsetHeight - 80;
+    if (y < heroEnd) { top.classList.add('is-hidden'); shownAt = null; }
+    else if (shownAt === null) { top.classList.remove('is-hidden'); shownAt = y; }
+    else if (y > lastY && y > shownAt + 400) top.classList.add('is-hidden');
+    else if (y < lastY - 4) { top.classList.remove('is-hidden'); shownAt = y; }
     lastY = y;
-  }, { passive: true });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
   top.addEventListener('focusin', function () { top.classList.remove('is-hidden'); });
 
   // Menú a pantalla completa
