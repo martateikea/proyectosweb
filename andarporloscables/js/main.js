@@ -18,6 +18,17 @@
     videos.forEach(function (v) { if (reduce.matches) v.pause(); });
   });
 
+  // Cabecera: se esconde al bajar y vuelve al subir
+  var top = document.querySelector('.top');
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (y > lastY && y > 120) top.classList.add('is-hidden');
+    else if (y < lastY - 4 || y < 120) top.classList.remove('is-hidden');
+    lastY = y;
+  }, { passive: true });
+  top.addEventListener('focusin', function () { top.classList.remove('is-hidden'); });
+
   // Menú a pantalla completa
   var menu = document.getElementById('menu');
   var openBtn = document.getElementById('menu-open');

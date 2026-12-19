@@ -36,7 +36,8 @@ a:hover { color: var(--red); }
 .btn-dark:hover { color: var(--paper); }
 
 /* Cabecera */
-.top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--pad); background: var(--ink); border-bottom: 2px solid var(--red); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--pad); background: var(--ink); border-bottom: 2px solid var(--red); transition: transform .3s ease; }
+.top.is-hidden { transform: translateY(-100%); }
 .logo { font-family: var(--display); font-size: 24px; color: var(--red); text-decoration: none; letter-spacing: .5px; }
 .logo-dark { color: var(--ink); }
 .top-actions { display: flex; gap: 10px; }
@@ -147,4 +148,5 @@ a:hover { color: var(--red); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .tk, .rec { animation: none; }
+  .top { transition: none; }
 }
