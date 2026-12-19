@@ -142,8 +142,30 @@ a:hover { color: var(--red); }
 @media (max-width: 640px) {
   .logo { font-size: 18px; }
   .top .btn-red { display: none; }
-  .ph-small { width: 34%; right: 0; }
   .tk span { font-size: 22px; }
+
+  /* Hero móvil: vídeo a pantalla completa y la frase en grande;
+     al bajar, los CTA suben por encima del vídeo y después sigue la web */
+  .hero { padding: 0; position: relative; overflow: visible; }
+  .hero-meta { display: none; }
+  .hero-screen { position: sticky; top: 0; height: 100vh; height: 100svh; aspect-ratio: auto; max-width: none; border: 0; }
+  .hero-screen { overflow: hidden; }
+  .hero-screen video { object-fit: cover; transform: scale(1.18); }
+  .hero-title { margin-top: -46vh; margin-top: -46svh; padding: 0 12px; font-size: 17vw; line-height: .9; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+  .hero-cta { position: relative; margin-top: 34vh; margin-top: 34svh; padding: 28px 16px 40vh; padding-bottom: 40svh; background: linear-gradient(rgba(13,13,13,0), rgba(13,13,13,.88) 22%); }
+  .hero-cta .hero-sub { margin-top: 0; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+
+  /* Rollos en móvil: título, imagen, piezas y CTA, en ese orden */
+  .rollo-in, .rev .rollo-in { flex-direction: column; align-items: stretch; gap: 0; }
+  .rollo-txt { display: contents; }
+  .rollo-txt > p:first-child { order: 1; }
+  .rollo-txt h2 { order: 2; }
+  .rollo-txt .phrase { order: 3; }
+  .rollo-img { order: 4; flex: none; margin-top: 28px; }
+  .pieces { order: 5; }
+  .rollo-txt .row { order: 6; }
+  .ph-small { width: 34%; right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
